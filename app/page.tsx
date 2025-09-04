@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
+import db from "@/lib/db";
 import Image from "next/image";
 
-export default function Home() {
+export default async function Home() {
+  const user = db.user.findFirst();
+  console.log(user);
   return (
     <div>
       <Button variant="outline">
